@@ -1,0 +1,153 @@
+rules:
+  - id: "enforce-targeted-regression-and-contract-tests"
+    name: "Add targeted regression and contract tests for behavior changes"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When changing behavior in parsers, routing, CLI/contracts, precedence, edge cases, or bug fixes, add focused regression tests that assert the exact intended outcomes and compatibility cases."
+    llm:
+      prompt: "When changing behavior in parsers, routing, CLI/contracts, precedence, edge cases, or bug fixes, add focused regression tests that assert the exact intended outcomes and compatibility cases."
+  - id: "use-deterministic-async-tests-without-fixed-sleeps"
+    name: "Use deterministic async test waits"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Tests for async behavior must wait on explicit conditions/events with bounded timeouts instead of fixed sleep or RunLoop delays."
+    llm:
+      prompt: "Tests for async behavior must wait on explicit conditions/events with bounded timeouts instead of fixed sleep or RunLoop delays."
+  - id: "preserve-strict-cli-argument-contracts"
+    name: "Preserve strict CLI parsing and argument consumption"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "CLI handlers must enforce documented flag/positional semantics (including terminators), consume arguments deterministically, and reject unknown, extra, or conflicting inputs."
+    llm:
+      prompt: "CLI handlers must enforce documented flag/positional semantics (including terminators), consume arguments deterministically, and reject unknown, extra, or conflicting inputs."
+  - id: "keep-docs-schema-and-runtime-contracts-aligned"
+    name: "Keep docs/schema/runtime behavior aligned"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When adding or changing user-facing command/config behavior, update related docs/schema/contracts in the same change and ensure runtime support matches what is documented/validated."
+    llm:
+      prompt: "When adding or changing user-facing command/config behavior, update related docs/schema/contracts in the same change and ensure runtime support matches what is documented/validated."
+  - id: "reuse-shared-domain-utilities-and-single-source-constants"
+    name: "Reuse shared helpers and constants"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "Use existing shared normalization/parsing/helpers and shared constants instead of duplicating equivalent logic or literals at call sites."
+    llm:
+      prompt: "Use existing shared normalization/parsing/helpers and shared constants instead of duplicating equivalent logic or literals at call sites."
+  - id: "fail-closed-on-invalid-unsafe-or-out-of-scope-inputs"
+    name: "Fail closed on invalid or unsafe external inputs"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Validate external inputs (IDs, URLs, tokens, payloads, config fields, scope identifiers) and return explicit errors rather than coercing, silently falling back, or widening scope."
+    llm:
+      prompt: "Validate external inputs (IDs, URLs, tokens, payloads, config fields, scope identifiers) and return explicit errors rather than coercing, silently falling back, or widening scope."
+  - id: "do-not-silence-meaningful-errors"
+    name: "Surface meaningful failures explicitly"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Do not use silent suppression patterns (for example broad catch-ignore or try?) for meaningful runtime, filesystem, git, or cleanup failures; propagate or log actionable errors."
+    llm:
+      prompt: "Do not use silent suppression patterns (for example broad catch-ignore or try?) for meaningful runtime, filesystem, git, or cleanup failures; propagate or log actionable errors."
+  - id: "protect-sensitive-data-in-logs-events-and-persistence"
+    name: "Redact secrets from logs, telemetry, and events"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Never persist or emit raw secrets or sensitive payloads (tokens, auth headers, full commands, user content, callback URLs); use structured logging with redaction/allowlists and safe metadata only."
+    llm:
+      prompt: "Never persist or emit raw secrets or sensitive payloads (tokens, auth headers, full commands, user content, callback URLs); use structured logging with redaction/allowlists and safe metadata only."
+  - id: "enforce-secure-atomic-file-write-semantics"
+    name: "Use atomic and safe config/file writes"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Persist config/settings/shim files via temp-file-plus-rename with explicit safe permissions and avoid in-place writes that risk corruption."
+    llm:
+      prompt: "Persist config/settings/shim files via temp-file-plus-rename with explicit safe permissions and avoid in-place writes that risk corruption."
+  - id: "preserve-existing-config-content-and-compatibility"
+    name: "Preserve config structure and compatibility on edits"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "When editing settings/config files, patch targeted values while preserving comments/encoding/unrelated content and support documented JSON encoding compatibility."
+    llm:
+      prompt: "When editing settings/config files, patch targeted values while preserving comments/encoding/unrelated content and support documented JSON encoding compatibility."
+  - id: "keep-environment-sanitization-and-allowlists-strict"
+    name: "Keep launch environment sanitization strict"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Wrapper/launch paths must scrub inherited unsafe environment and re-export only explicitly allowed variables with tested precedence behavior."
+    llm:
+      prompt: "Wrapper/launch paths must scrub inherited unsafe environment and re-export only explicitly allowed variables with tested precedence behavior."
+  - id: "run-blocking-or-heavy-work-off-main-and-avoid-blocking-waits"
+    name: "Keep heavy or blocking work off main paths"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "Run blocking I/O, process, hashing, scanning, and other heavy work off main/cooperative executors, and avoid blocking waits in runtime hot paths."
+    llm:
+      prompt: "Run blocking I/O, process, hashing, scanning, and other heavy work off main/cooperative executors, and avoid blocking waits in runtime hot paths."
+  - id: "enforce-mainactor-safety-for-ui-state-and-callbacks"
+    name: "Keep UI mutations actor-safe on MainActor"
+    type: llm
+    severity: warning
+    category: "style"
+    message: "UI/AppKit/SwiftUI-facing state and callbacks must be MainActor-isolated with explicit main-queue delivery before writes, and must not rely on unsafe assumeIsolated hops."
+    llm:
+      prompt: "UI/AppKit/SwiftUI-facing state and callbacks must be MainActor-isolated with explicit main-queue delivery before writes, and must not rely on unsafe assumeIsolated hops."
+  - id: "guard-async-state-updates-against-stale-results"
+    name: "Prevent stale async state overwrites"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "Async completions that write state must use cancellation, generation/revision identity checks, and deterministic ownership to prevent stale or out-of-order updates."
+    llm:
+      prompt: "Async completions that write state must use cancellation, generation/revision identity checks, and deterministic ownership to prevent stale or out-of-order updates."
+  - id: "maintain-deterministic-state-lifecycle-and-routing-invariants"
+    name: "Preserve state machine and routing invariants"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "State transitions, lifecycle gates, and routing decisions must remain deterministic, use normalized identifiers, and avoid mixed-lifetime fallback combinations that can misroute actions."
+    llm:
+      prompt: "State transitions, lifecycle gates, and routing decisions must remain deterministic, use normalized identifiers, and avoid mixed-lifetime fallback combinations that can misroute actions."
+  - id: "drain-subprocess-stdout-and-stderr-concurrently"
+    name: "Read child process streams concurrently"
+    type: llm
+    severity: warning
+    category: "performance"
+    message: "When running subprocesses, drain stdout and stderr concurrently (including test helpers) to avoid pipe-buffer deadlocks."
+    llm:
+      prompt: "When running subprocesses, drain stdout and stderr concurrently (including test helpers) to avoid pipe-buffer deadlocks."
+  - id: "compile-gate-debug-only-capabilities"
+    name: "Gate debug-only hooks out of release builds"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Debug/test-only handlers, hooks, and RPC capabilities must be compile-gated so they are unavailable in production builds."
+    llm:
+      prompt: "Debug/test-only handlers, hooks, and RPC capabilities must be compile-gated so they are unavailable in production builds."
+  - id: "preserve-json-rpc-contract-semantics"
+    name: "Preserve JSON-RPC protocol semantics"
+    type: llm
+    severity: warning
+    category: "patterns"
+    message: "JSON-RPC handlers must suppress notification responses, preserve explicit null-id behavior, and return correctly shaped error envelopes."
+    llm:
+      prompt: "JSON-RPC handlers must suppress notification responses, preserve explicit null-id behavior, and return correctly shaped error envelopes."
+  - id: "maintain-extension-and-event-safety-bounds"
+    name: "Enforce extension/event isolation and resource bounds"
+    type: llm
+    severity: warning
+    category: "security"
+    message: "Extension bridges and event streams must enforce scope isolation, namespaced storage, subscription/queue/frame/replay limits, and consistent redaction before emission or persistence."
+    llm:
+      prompt: "Extension bridges and event streams must enforce scope isolation, namespaced storage, subscription/queue/frame/replay limits, and consistent redaction before emission or persistence."
